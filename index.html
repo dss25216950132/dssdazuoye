@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<!-- 声明这是HTML5文档，让浏览器正确解析 -->
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <!-- 字符编码设为UTF-8，确保中文正常显示 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- 响应式配置：页面在手机/电脑上都能适配屏幕宽度 -->
+    <title>戴世舜的电商网站 - 首页</title>
+    <!-- 浏览器标签页显示的标题，包含你的名字 -->
+
+    <!-- 引入CSS样式文件：先公共样式（所有页面共用），再首页专属样式 -->
+    <link rel="stylesheet" href="./css/common.css">
+    <link rel="stylesheet" href="./css/index.css">
+</head>
+<body>
+    <!-- 导航栏：所有页面顶部都有的导航区域 -->
+    <header class="nav">
+        <div class="nav-container">
+            <!-- 网站Logo：点击跳回首页 -->
+            <div class="logo">
+                <img src="./images/icon/logo.png" alt="电商网站Logo">
+                <!-- 图片路径：images文件夹 → icon文件夹 → logo.png（后续会放图片） -->
+            </div>
+
+            <!-- 商品分类导航 -->
+            <ul class="category">
+                <li><a href="#">家用电器</a></li>
+                <li><a href="#">手机数码</a></li>
+                <li><a href="#">电脑办公</a></li>
+                <li><a href="#">家居家具</a></li>
+                <li><a href="#">服饰鞋包</a></li>
+            </ul>
+
+            <!-- 用户功能区：登录、注册、购物车等 -->
+            <div class="user-entry">
+                <a href="./pages/login.html" class="login-btn">登录</a>
+                <a href="./pages/login.html#register" class="register-btn">注册</a>
+                <a href="./pages/cart.html" class="cart-btn">
+                    购物车
+                    <span class="cart-count">0</span>
+                    <!-- 购物车数量，后续JS会自动更新 -->
+                </a>
+                <a href="./pages/user.html" class="user-center">个人中心</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 轮播图区域：首页大图展示 -->
+    <section class="banner-section">
+        <div class="banner-container">
+            <!-- 轮播图图片容器 -->
+            <div class="banner-imgs" id="banner-imgs">
+                <img src="images/banner/banner1.jpg" alt="促销活动1" class="banner-img">
+                <img src="images/banner/banner2.jpg" alt="促销活动2" class="banner-img">
+                <img src="images/banner/banner3.jpg" alt="促销活动3" class="banner-img">
+                <!-- 图片路径：images → banner文件夹，后续会放3张图 -->
+            </div>
+
+            <!-- 轮播图小圆点指示器 -->
+            <div class="banner-dots" id="banner-dots">
+                <span class="dot active" data-index="0"></span>
+                <span class="dot" data-index="1"></span>
+                <span class="dot" data-index="2"></span>
+            </div>
+
+            <!-- 左右切换按钮 -->
+            <button class="banner-prev" id="banner-prev">&lt;</button>
+            <button class="banner-next" id="banner-next">&gt;</button>
+        </div>
+    </section>
+    <!-- 商品推荐区域：展示4个热门商品，带加入购物车功能 -->
+    <section class="goods-recommend">
+        <div class="container">
+            <!-- 区域标题 -->
+            <h2 class="section-title">热门商品推荐</h2>
+            <!-- 商品列表容器：用flex布局横向排列商品卡片 -->
+            <div class="goods-list" id="goods-list">
+                <!-- 商品卡片会通过JS动态渲染（从goods.json读取数据） -->
+            </div>
+        </div>
+    </section>
+    <!-- 页脚：包含版权和你的信息（作业要求） -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="copyright">
+                版权所有 © 2025 戴世舜的电商网站 | 学号：25216950132
+            </div>
+            <div class="links">
+                <a href="#">关于我们</a>
+                <a href="#">用户协议</a>
+                <a href="#">联系客服</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 引入JS脚本：先公共脚本，再轮播图脚本 -->
+    <script src="./js/common.js"></script>
+    <script src="./js/banner.js"></script>
+    <script src="./js/goods.js"></script> <!-- 新增这一行 -->
+</body>
+</html>

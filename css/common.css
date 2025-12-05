@@ -1,0 +1,120 @@
+/* 公共样式：所有页面都会用到的基础样式 */
+
+/* 清除浏览器默认边距和内边距，确保各浏览器显示一致 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* 盒子模型：边框和内边距不增加元素总宽度 */
+}
+
+/* 导航栏样式 */
+.nav {
+    width: 100%;
+    height: 60px;
+    background-color: white;
+    box-shadow: 0 2px 4px #eee; /* 底部阴影，增加层次感 */
+    position: sticky; /* 滚动时固定在顶部 */
+    top: 0;
+    z-index: 999; /* 确保导航栏在最上层，不被其他内容遮挡 */
+}
+
+/* 导航栏容器：限制内容宽度，居中显示 */
+.nav-container {
+    width: 1200px;
+    height: 100%;
+    margin: 0 auto; /* 水平居中 */
+    display: flex; /* 子元素横向排列 */
+    align-items: center; /* 垂直居中 */
+    justify-content: space-between; /* 两端对齐，Logo、分类、用户区分散排列 */
+}
+
+/* Logo样式 */
+.logo img {
+    height: 40px; /* 控制Logo高度，适配导航栏 */
+}
+
+/* 分类导航样式 */
+.category {
+    display: flex; /* 分类项横向排列 */
+    list-style: none; /* 去掉默认的列表圆点 */
+}
+
+.category li {
+    margin: 0 15px; /* 分类项之间的间距 */
+}
+
+.category li a {
+    text-decoration: none; /* 去掉链接下划线 */
+    color: #333; /* 文字颜色：深灰色 */
+    font-size: 16px;
+}
+
+.category li a:hover {
+    color: #f40; /* 鼠标 hover 时变红（类似京东红） */
+}
+
+/* 用户功能区样式 */
+.user-entry {
+    display: flex; /* 登录、购物车等横向排列 */
+    align-items: center;
+}
+
+.user-entry a {
+    text-decoration: none;
+    color: #333;
+    margin: 0 10px; /* 各功能之间的间距 */
+    font-size: 14px;
+}
+
+.user-entry a:hover {
+    color: #f40; /* hover 变红 */
+}
+
+/* 购物车数量样式 */
+.cart-count {
+    position: absolute; /* 相对于购物车按钮定位 */
+    top: -8px;
+    right: -10px;
+    width: 18px;
+    height: 18px;
+    background-color: #f40;
+    color: white;
+    font-size: 12px;
+    border-radius: 50%; /* 圆形 */
+    text-align: center;
+    line-height: 18px; /* 垂直居中文字 */
+}
+
+.cart-btn {
+    position: relative; /* 让购物车数量可以定位在它上面 */
+}
+
+/* 页脚样式 */
+.footer {
+    width: 100%;
+    background-color: #f5f5f5;
+    padding: 30px 0;
+    margin-top: 50px;
+}
+
+.footer-container {
+    width: 1200px;
+    margin: 0 auto;
+    text-align: center; /* 文字居中 */
+}
+
+.copyright {
+    color: #666; /* 浅灰色文字 */
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.links a {
+    color: #666;
+    text-decoration: none;
+    margin: 0 10px;
+}
+
+.links a:hover {
+    color: #f40;
+}

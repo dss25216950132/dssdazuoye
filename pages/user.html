@@ -1,0 +1,230 @@
+<!-- 声明文档类型为HTML5，指定网页遵循HTML5标准 -->
+<!DOCTYPE html>
+<!-- 个人中心页：核心功能是展示用户信息、订单列表、提供退出登录入口，属于用户专属管理页面 -->
+<html lang="zh-CN">
+<head>
+    <!-- 设置网页字符编码为UTF-8，确保中文、特殊符号等所有字符正常显示，避免乱码 -->
+    <meta charset="UTF-8">
+    <!-- 响应式配置：viewport用于控制移动设备显示，width=device-width使页面宽度适配设备屏幕，initial-scale=1.0设置初始缩放比例为1（无缩放） -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- 网页标题：显示在浏览器标签栏，明确标识页面用途，包含个人信息（戴世舜的电商网站） -->
+    <title>个人中心 - 戴世舜的电商网站</title>
+    <!-- 引入外部CSS样式文件：遵循"先公共后专属"原则，避免样式冲突 -->
+    <!-- 先引入common.css：导航栏、页脚等所有页面通用的样式，确保网站风格统一 -->
+    <link rel="stylesheet" href="../css/common.css">
+    <!-- 再引入user.css：个人中心页专属样式，用于定制该页面特有的布局和外观 -->
+    <link rel="stylesheet" href="../css/user.css">
+</head>
+<body>
+    <!-- 导航栏：所有页面复用的公共组件，保持网站导航逻辑和视觉风格统一 -->
+    <header class="nav">
+        <!-- 导航栏容器：用于控制导航栏内部元素的布局（居中、宽度限制等） -->
+        <div class="nav-container">
+            <!-- Logo区域：展示网站品牌标识，点击可跳回首页（此处未加链接，可后续补充） -->
+            <div class="logo">
+                <!-- Logo图片：路径为"../images/icon/logo.png"，上级目录→images文件夹→icon文件夹→logo.png；alt属性为图片加载失败时的替代文本 -->
+                <img src="../images/icon/logo.png" alt="电商网站Logo">
+            </div>
+            <!-- 商品分类导航：提供商品分类入口，点击每个分类跳回首页（首页会根据分类展示对应商品） -->
+            <ul class="category">
+                <li><a href="../index.html">家用电器</a></li> <!-- 家用电器分类，链接到首页 -->
+                <li><a href="../index.html">手机数码</a></li> <!-- 手机数码分类，链接到首页 -->
+                <li><a href="../index.html">电脑办公</a></li> <!-- 电脑办公分类，链接到首页 -->
+                <li><a href="../index.html">家居家具</a></li> <!-- 家居家具分类，链接到首页 -->
+                <li><a href="../index.html">服饰鞋包</a></li> <!-- 服饰鞋包分类，链接到首页 -->
+            </ul>
+            <!-- 用户功能区：提供登录、注册、购物车、个人中心等用户常用功能入口 -->
+            <div class="user-entry">
+                <a href="login.html" class="login-btn">登录</a> <!-- 登录入口，链接到登录页（pages/login.html） -->
+                <a href="login.html#register" class="register-btn">注册</a> <!-- 注册入口，链接到登录页的注册标签（通过#register锚点定位） -->
+                <a href="cart.html" class="cart-btn"> <!-- 购物车入口，链接到购物车页（pages/cart.html） -->
+                    购物车
+                    <!-- 购物车数量标记：初始为0，通过JS从本地存储读取购物车数据后动态更新 -->
+                    <span class="cart-count">0</span>
+                </a>
+                <a href="user.html" class="user-center">个人中心</a> <!-- 个人中心入口，链接到当前页（pages/user.html） -->
+            </div>
+        </div>
+    </header>
+
+    <!-- 个人中心主区域：包裹所有个人中心相关内容，用于控制整体布局 -->
+    <section class="user-center-container">
+        <!-- 内容容器：限制页面内容宽度，使其在大屏幕上居中显示，避免内容过宽影响阅读 -->
+        <div class="container">
+            <!-- 未登录状态：默认显示，当用户未登录时展示该区域，引导用户登录 -->
+            <div class="user-not-login" id="user-not-login">
+                <!-- 未登录内容容器：用于内部元素居中对齐 -->
+                <div class="not-login-content">
+                    <!-- 默认用户头像：未登录时显示的占位头像，路径为"../images/icon/user-default.png" -->
+                    <img src="../images/icon/user-default.png" alt="默认用户头像">
+                    <!-- 未登录提示标题：明确告知用户当前状态 -->
+                    <h3>请先登录</h3>
+                    <!-- 未登录说明文本：告知用户登录后的功能权益，引导登录 -->
+                    <p>登录后可查看订单、管理购物车等功能</p>
+                    <!-- 立即登录按钮：链接到登录页，引导用户点击登录 -->
+                    <a href="login.html" class="login-btn">立即登录</a>
+                </div>
+            </div>
+
+            <!-- 已登录状态：默认隐藏（通过style="display: none;"控制），用户登录后通过JS切换为显示 -->
+            <div class="user-logged-in" id="user-logged-in" style="display: none;">
+                <!-- 用户信息卡片：展示当前登录用户的基础信息（头像、手机号）和核心操作（退出登录） -->
+                <div class="user-info-card">
+                    <!-- 用户头像区域：展示登录用户的头像（固定图片，可后续扩展为用户自定义头像） -->
+                    <div class="user-avatar">
+                        <img src="../images/icon/user-avatar.png" alt="用户头像"> <!-- 头像路径：../images/icon/user-avatar.png -->
+                    </div>
+                    <!-- 用户信息区域：展示手机号和功能入口 -->
+                    <div class="user-info">
+                        <!-- 登录手机号：通过JS从本地存储读取登录用户手机号后动态填充，id用于JS获取该元素 -->
+                        <h3 class="user-phone" id="user-phone"></h3>
+                        <!-- 用户功能统计入口：提供"我的订单""我的收藏""地址管理"快速跳转（当前为文本，可后续加链接或点击事件） -->
+                        <div class="user-stat">
+                            <span>我的订单</span> <!-- 我的订单入口 -->
+                            <span>我的收藏</span> <!-- 我的收藏入口（暂未实现功能） -->
+                            <span>地址管理</span> <!-- 地址管理入口（后续通过JS关联地址模块） -->
+                        </div>
+                    </div>
+                    <!-- 退出登录按钮：点击触发退出登录逻辑，清除登录状态，id用于JS绑定点击事件 -->
+                    <button class="logout-btn" id="logout-btn">退出登录</button>
+                </div>
+
+                <!-- 地址管理模块：用户添加、查看、删除收货地址的核心区域 -->
+                <div class="address-management">
+                    <!-- 地址管理标题：与订单标题风格统一，明确模块用途 -->
+                    <h2 class="section-title">地址管理</h2>
+                    <!-- 地址操作栏：包含新增地址按钮 -->
+                    <div class="address-operate">
+                        <!-- 新增地址按钮：点击弹出地址编辑弹窗，JS通过id绑定点击事件 -->
+                        <button class="add-address-btn" id="add-address-btn">+ 新增收货地址</button>
+                    </div>
+                    <!-- 地址列表容器：JS从本地存储读取地址后，动态渲染地址项 -->
+                    <div class="address-list" id="address-list"></div>
+                    <!-- 地址为空提示：默认隐藏（style="display: none;"），当地址列表为空时通过JS显示 -->
+                    <div class="address-empty" id="address-empty" style="display: none;">
+                        <p>暂无收货地址，点击"新增收货地址"添加</p> <!-- 空地址提示文本，引导用户新增地址 -->
+                    </div>
+                </div>
+
+                <!-- 地址编辑弹窗：默认隐藏（style="display: none;"），点击"新增地址"/"编辑地址"时通过JS显示 -->
+                <div class="address-modal" id="address-modal" style="display: none;">
+                    <!-- 弹窗遮罩层：半透明黑色背景，用于覆盖页面其他内容，突出弹窗，点击可关闭弹窗 -->
+                    <div class="modal-overlay"></div>
+                    <!-- 弹窗内容容器：弹窗的核心内容区域，包含表单 -->
+                    <div class="modal-content">
+                        <!-- 弹窗标题：默认显示"新增收货地址"，编辑地址时通过JS改为"编辑收货地址"，id用于JS修改标题 -->
+                        <h3 class="modal-title" id="modal-title">新增收货地址</h3>
+                        <!-- 地址表单：用于用户输入/编辑地址信息，id用于JS绑定提交事件 -->
+                        <form class="address-form" id="address-form">
+                            <!-- 隐藏字段：存储地址ID，新增地址时为空，编辑地址时通过JS填充当前地址ID，用于标识修改的地址 -->
+                            <input type="hidden" id="address-id">
+                            
+                            <!-- 收货人输入组：标签+输入框，required表示该字段为必填项 -->
+                            <div class="form-group">
+                                <label for="recipient-name">收货人：</label> <!-- 标签与输入框通过for和id关联 -->
+                                <input type="text" id="recipient-name" class="form-control" placeholder="请输入收货人姓名" required>
+                            </div>
+                            
+                            <!-- 手机号输入组：type="tel"限制输入为电话格式，必填项 -->
+                            <div class="form-group">
+                                <label for="recipient-phone">手机号：</label> <!-- 标签与输入框关联 -->
+                                <input type="tel" id="recipient-phone" class="form-control" placeholder="请输入手机号" required>
+                            </div>
+                            
+                            <!-- 省份/城市输入组：引导用户输入省+市，必填项 -->
+                            <div class="form-group">
+                                <label for="address-province">省份/城市：</label> <!-- 标签与输入框关联 -->
+                                <input type="text" id="address-province" class="form-control" placeholder="例如：广东省深圳市" required>
+                            </div>
+                            
+                            <!-- 详细地址输入组：用户输入具体街道、门牌号等，必填项 -->
+                            <div class="form-group">
+                                <label for="address-detail">详细地址：</label> <!-- 标签与输入框关联 -->
+                                <input type="text" id="address-detail" class="form-control" placeholder="例如：南山区科技园路100号" required>
+                            </div>
+                            
+                            <!-- 邮政编码输入组：选填项，type="text"支持数字输入 -->
+                            <div class="form-group">
+                                <label for="address-zipcode">邮政编码（选填）：</label> <!-- 标签与输入框关联 -->
+                                <input type="text" id="address-zipcode" class="form-control" placeholder="请输入邮政编码">
+                            </div>
+                            
+                            <!-- 默认地址选择组：勾选则将当前地址设为默认地址 -->
+                            <div class="form-group">
+                                <label class="default-address-label"> <!-- 自定义复选框标签，点击标签也能触发复选框 -->
+                                    <input type="checkbox" id="is-default"> 设置为默认地址 <!-- 复选框，id用于JS获取状态 -->
+                                </label>
+                            </div>
+                            
+                            <!-- 表单按钮组：包含取消和保存按钮 -->
+                            <div class="form-btn-group">
+                                <!-- 取消按钮：点击关闭弹窗，不保存数据，type="button"避免触发表单提交 -->
+                                <button type="button" class="cancel-btn" id="cancel-btn">取消</button>
+                                <!-- 保存地址按钮：点击触发表单提交，保存地址数据，type="submit"关联表单提交事件 -->
+                                <button type="submit" class="save-btn">保存地址</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- 我的订单区域：用户查看订单列表、筛选订单状态的核心模块 -->
+                <div class="my-orders">
+                    <!-- 订单模块标题：明确模块用途，底部红色边框与其他模块标题风格统一 -->
+                    <h2 class="section-title">我的订单</h2>
+                    <!-- 订单状态筛选栏：提供不同状态订单的快速筛选（全部、待付款、已付款等） -->
+                    <div class="order-filter">
+                        <!-- 全部订单筛选按钮：默认选中（active类），data-status="all"用于JS识别筛选类型 -->
+                        <button class="filter-btn active" data-status="all">全部订单</button>
+                        <!-- 待付款订单筛选按钮：data-status="pending"标识待付款状态 -->
+                        <button class="filter-btn" data-status="pending">待付款</button>
+                        <!-- 已付款订单筛选按钮：data-status="paid"标识已付款状态 -->
+                        <button class="filter-btn" data-status="paid">已付款</button>
+                        <!-- 已发货订单筛选按钮：data-status="shipped"标识已发货状态 -->
+                        <button class="filter-btn" data-status="shipped">已发货</button>
+                        <!-- 已完成订单筛选按钮：data-status="completed"标识已完成状态 -->
+                        <button class="filter-btn" data-status="completed">已完成</button>
+                    </div>
+
+                    <!-- 订单为空提示：默认隐藏（style="display: none;"），筛选后无对应订单时通过JS显示 -->
+                    <div class="orders-empty" id="orders-empty" style="display: none;">
+                        <!-- 空订单图标：路径为"../images/icon/orders-empty.png"，视觉提示无订单 -->
+                        <img src="../images/icon/orders-empty.png" alt="暂无订单">
+                        <!-- 空订单提示文本：告知用户无订单，引导去购物 -->
+                        <p>暂无相关订单，去逛逛吧~</p>
+                        <!-- 去购物按钮：链接到首页，引导用户浏览商品 -->
+                        <a href="../index.html" class="go-shopping-btn">去购物</a>
+                    </div>
+
+                    <!-- 订单列表容器：通过JS从本地存储读取订单数据后，动态渲染订单项 -->
+                    <div class="order-list" id="order-list">
+                        <!-- 订单项会通过JS渲染：此处为空白，JS会动态生成订单HTML并插入 -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚：所有页面复用的公共组件，显示版权信息和辅助链接，保持网站底部风格统一 -->
+    <footer class="footer">
+        <!-- 页脚容器：控制页脚内容布局（居中、宽度限制） -->
+        <div class="footer-container">
+            <!-- 版权信息：显示网站版权归属、个人信息（姓名+学号），符合大作业要求 -->
+            <div class="copyright">
+                版权所有 © 2024 戴世舜的电商网站 | 学号：25216950132
+            </div>
+            <!-- 辅助链接：提供"关于我们""用户协议""联系客服"等静态链接（当前为占位，可后续补充页面） -->
+            <div class="links">
+                <a href="#">关于我们</a> <!-- 关于我们链接 -->
+                <a href="#">用户协议</a> <!-- 用户协议链接 -->
+                <a href="#">联系客服</a> <!-- 联系客服链接 -->
+            </div>
+        </div>
+    </footer>
+
+    <!-- 引入外部JS脚本：遵循"先公共后专属"原则，确保公共功能先加载 -->
+    <!-- 先引入common.js：所有页面通用的JS功能（如购物车数量更新、价格格式化） -->
+    <script src="../js/common.js"></script>
+    <!-- 再引入user.js：个人中心页专属JS功能（登录状态验证、地址管理、订单渲染等） -->
+    <script src="../js/user.js"></script>
+</body>
+</html>

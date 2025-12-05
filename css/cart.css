@@ -1,0 +1,309 @@
+/* 购物车页专属样式：控制购物车布局、商品项、按钮样式 */
+
+/* 购物车主容器：居中显示，限制宽度 */
+.cart-container {
+    width: 1200px;
+    margin: 30px auto; /* 上下间距30px，水平居中 */
+}
+
+/* 购物车标题样式 */
+.cart-title {
+    font-size: 20px;
+    color: #333;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #f40; /* 红色分隔线，和首页标题风格一致 */
+}
+
+/* 购物车为空时的样式 */
+.cart-empty {
+    text-align: center; /* 内容居中 */
+    padding: 50px 0; /* 上下内边距50px，增加空白区域 */
+    display: none; /* 默认隐藏，购物车为空时显示 */
+}
+
+/* 空购物车图片样式 */
+.cart-empty img {
+    width: 150px;
+    height: 150px;
+    margin-bottom: 20px; /* 和文字的间距 */
+}
+
+/* 空购物车提示文字 */
+.cart-empty p {
+    font-size: 16px;
+    color: #666;
+    margin-bottom: 20px;
+}
+
+/* 去购物按钮样式 */
+.go-shopping-btn {
+    display: inline-block; /* 行内块级元素，支持padding */
+    padding: 10px 30px; /* 上下10px、左右30px内边距 */
+    background-color: #f40; /* 红色背景 */
+    color: #fff; /* 白色文字 */
+    text-decoration: none; /* 去掉下划线 */
+    border-radius: 4px; /* 圆角边框 */
+    transition: background-color 0.3s; /* 过渡动画 */
+}
+
+/* 去购物按钮hover效果 */
+.go-shopping-btn:hover {
+    background-color: #e03800; /* 加深红色 */
+}
+
+/* 购物车商品列表容器：默认隐藏，有商品时显示 */
+.cart-goods-list {
+    display: none;
+    background-color: #fff; /* 白色背景 */
+    border-radius: 8px; /* 圆角边框 */
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1); /* 浅阴影 */
+    overflow: hidden; /* 隐藏超出容器的内容 */
+}
+
+/* 购物车表头样式（选择、商品图片、名称等） */
+.cart-header {
+    display: flex; /* 横向排列 */
+    height: 50px;
+    background-color: #f9f9f9; /* 浅灰色背景 */
+    border-bottom: 1px solid #eee; /* 底部边框分隔 */
+}
+
+/* 表头列样式：控制每个列的宽度和对齐方式 */
+.cart-col {
+    line-height: 50px; /* 垂直居中文字 */
+    font-size: 14px;
+    color: #666;
+}
+
+.select-col {
+    width: 80px; /* 选择列宽度 */
+    text-align: center; /* 居中 */
+}
+
+.img-col {
+    width: 100px; /* 商品图片列宽度 */
+    text-align: center;
+}
+
+.name-col {
+    flex: 1; /* 商品名称列占剩余宽度 */
+    padding-left: 20px; /* 左内边距 */
+}
+
+.price-col {
+    width: 120px; /* 单价列宽度 */
+    text-align: center;
+}
+
+.count-col {
+    width: 150px; /* 数量列宽度 */
+    text-align: center;
+}
+
+.total-col {
+    width: 120px; /* 小计列宽度 */
+    text-align: center;
+    color: #f40; /* 小计金额红色 */
+}
+
+.operate-col {
+    width: 100px; /* 操作列宽度 */
+    text-align: center;
+}
+
+/* 购物车商品列表主体（商品项容器） */
+.cart-body {
+    max-height: 500px; /* 最大高度，超出滚动 */
+    overflow-y: auto; /* 垂直滚动 */
+}
+
+/* 单个商品项样式 */
+.cart-item {
+    display: flex; /* 横向排列 */
+    height: 120px;
+    border-bottom: 1px solid #eee; /* 底部边框分隔商品 */
+    align-items: center; /* 垂直居中所有内容 */
+    padding: 10px 0; /* 上下内边距 */
+}
+
+/* 商品项中的复选框：居中显示 */
+.cart-item .select-col input {
+    margin-left: 35px; /* 左间距，居中 */
+}
+
+/* 商品图片样式 */
+.cart-item-img {
+    width: 80px;
+    height: 80px;
+    object-fit: cover; /* 保持比例，铺满容器 */
+    border: 1px solid #eee; /* 浅灰色边框 */
+    border-radius: 4px;
+}
+
+/* 商品名称样式 */
+.cart-item-name {
+    font-size: 14px;
+    color: #333;
+    text-decoration: none; /* 去掉下划线 */
+    line-height: 1.5; /* 行高，支持多行 */
+    max-width: 300px; /* 最大宽度，避免文字过长 */
+    overflow: hidden; /* 隐藏超出部分 */
+    text-overflow: ellipsis; /* 超出部分显示省略号 */
+    display: -webkit-box;
+    -webkit-line-clamp: 2; /* 最多显示2行 */
+    -webkit-box-orient: vertical;
+}
+
+/* 商品名称hover效果：变红 */
+.cart-item-name:hover {
+    color: #f40;
+}
+
+/* 商品单价样式 */
+.cart-item-price {
+    font-size: 14px;
+    color: #333;
+    text-align: center;
+}
+
+/* 数量控制容器：减号+输入框+加号 */
+.quantity-control {
+    display: flex; /* 横向排列 */
+    align-items: center;
+    justify-content: center; /* 水平居中 */
+}
+
+/* 数量加减按钮样式 */
+.quantity-btn {
+    width: 28px; /* 按钮宽度 */
+    height: 28px; /* 按钮高度 */
+    line-height: 28px; /* 垂直居中文字 */
+    text-align: center;
+    border: 1px solid #eee; /* 浅灰色边框 */
+    background-color: #f9f9f9; /* 浅灰色背景 */
+    cursor: pointer; /* 手型光标 */
+    user-select: none; /* 禁止选中文字 */
+}
+
+/* 数量输入框样式 */
+.quantity-input {
+    width: 50px; /* 输入框宽度 */
+    height: 28px; /* 输入框高度 */
+    text-align: center; /* 文字居中 */
+    border: 1px solid #eee; /* 浅灰色边框 */
+    border-left: none; /* 去掉左边框（和减号按钮合并） */
+    border-right: none; /* 去掉右边框（和加号按钮合并） */
+    outline: none; /* 去掉默认聚焦边框 */
+}
+
+/* 商品小计样式 */
+.cart-item-total {
+    font-size: 14px;
+    color: #f40; /* 红色小计金额 */
+    font-weight: bold; /* 加粗 */
+    text-align: center;
+}
+
+/* 删除商品按钮样式 */
+.delete-btn {
+    color: #666; /* 浅灰色文字 */
+    background: none; /* 无背景 */
+    border: none; /* 无边框 */
+    cursor: pointer; /* 手型光标 */
+    font-size: 14px;
+    transition: color 0.3s; /* 颜色过渡动画 */
+}
+
+/* 删除按钮hover效果：变红 */
+.delete-btn:hover {
+    color: #f40;
+}
+
+/* 购物车底部样式（全选、清空、总价、结算） */
+.cart-footer {
+    display: flex; /* 横向排列 */
+    justify-content: space-between; /* 两端对齐 */
+    align-items: center; /* 垂直居中 */
+    height: 60px;
+    background-color: #f9f9f9; /* 浅灰色背景 */
+    padding: 0 20px; /* 左右内边距 */
+}
+
+/* 购物车底部左侧（全选+清空） */
+.cart-footer-left {
+    display: flex;
+    align-items: center;
+    gap: 20px; /* 全选和清空按钮的间距 */
+}
+
+/* 全选复选框样式 */
+.select-all input {
+    margin-right: 8px; /* 和文字的间距 */
+    vertical-align: middle; /* 垂直居中对齐 */
+}
+
+.select-all {
+    font-size: 14px;
+    color: #666;
+    cursor: pointer; /* 手型光标 */
+}
+
+/* 清空购物车按钮样式 */
+.clear-cart-btn {
+    color: #666;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+    transition: color 0.3s;
+}
+
+/* 清空购物车按钮hover效果：变红 */
+.clear-cart-btn:hover {
+    color: #f40;
+}
+
+/* 购物车底部右侧（总价+结算） */
+.cart-footer-right {
+    display: flex;
+    align-items: center;
+    gap: 30px; /* 总价和结算按钮的间距 */
+}
+
+/* 总价文字样式 */
+.cart-total {
+    font-size: 16px;
+    color: #333;
+}
+
+/* 总价金额样式 */
+.total-price {
+    font-size: 18px;
+    color: #f40; /* 红色总价 */
+    font-weight: bold; /* 加粗 */
+    margin-left: 10px;
+}
+
+/* 结算按钮样式 */
+.checkout-btn {
+    padding: 8px 30px; /* 上下8px、左右30px内边距 */
+    background-color: #f40; /* 红色背景 */
+    color: #fff; /* 白色文字 */
+    border: none; /* 无边框 */
+    border-radius: 4px; /* 圆角边框 */
+    cursor: pointer; /* 手型光标 */
+    font-size: 16px;
+    transition: background-color 0.3s; /* 过渡动画 */
+}
+
+/* 结算按钮hover效果：加深红色 */
+.checkout-btn:hover {
+    background-color: #e03800;
+}
+
+/* 结算按钮禁用状态（无选中商品时） */
+.checkout-btn:disabled {
+    background-color: #ffb899; /* 浅红色 */
+    cursor: not-allowed; /* 禁止光标 */
+}

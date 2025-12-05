@@ -1,0 +1,176 @@
+<!-- 声明文档类型为HTML5，指定网页遵循HTML5标准 -->
+<!DOCTYPE html>
+<!-- 登录/注册页：同一页面实现登录和注册功能，通过标签页切换，无需跳转，提升用户操作效率 -->
+<html lang="zh-CN">
+<head>
+    <!-- 设置网页字符编码为UTF-8，确保中文、特殊符号等所有字符正常显示，避免乱码 -->
+    <meta charset="UTF-8">
+    <!-- 响应式配置：viewport用于控制移动设备显示，width=device-width使页面宽度适配设备屏幕，initial-scale=1.0设置初始缩放比例为1（无缩放） -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- 网页标题：显示在浏览器标签栏，明确标识页面用途，包含个人信息（戴世舜的电商网站） -->
+    <title>戴世舜的电商网站 - 登录/注册</title>
+    <!-- 引入外部CSS样式文件：遵循"先公共后专属"原则，避免样式冲突 -->
+    <!-- 先引入common.css：导航栏、页脚等所有页面通用的样式，确保网站风格统一 -->
+    <link rel="stylesheet" href="../css/common.css">
+    <!-- 再引入login.css：登录/注册页专属样式，用于定制该页面特有的表单布局和交互外观 -->
+    <link rel="stylesheet" href="../css/login.css">
+</head>
+<body>
+    <!-- 导航栏：所有页面复用的公共组件，保持网站导航逻辑和视觉风格统一 -->
+    <header class="nav">
+        <!-- 导航栏容器：用于控制导航栏内部元素的布局（居中、宽度限制等） -->
+        <div class="nav-container">
+            <!-- Logo区域：展示网站品牌标识，点击可跳回首页（此处未加链接，可后续补充） -->
+            <div class="logo">
+                <!-- Logo图片路径：上一级目录 → images → icon → logo.png；alt属性为图片加载失败时的替代文本 -->
+                <img src="../images/icon/logo.png" alt="电商网站Logo">
+            </div>
+            <!-- 商品分类导航：提供商品分类入口，点击每个分类跳回首页（首页会根据分类展示对应商品） -->
+            <ul class="category">
+                <li><a href="../index.html">家用电器</a></li> <!-- 家用电器分类，链接到首页 -->
+                <li><a href="../index.html">手机数码</a></li> <!-- 手机数码分类，链接到首页 -->
+                <li><a href="../index.html">电脑办公</a></li> <!-- 电脑办公分类，链接到首页 -->
+                <li><a href="../index.html">家居家具</a></li> <!-- 家居家具分类，链接到首页 -->
+                <li><a href="../index.html">服饰鞋包</a></li> <!-- 服饰鞋包分类，链接到首页 -->
+            </ul>
+            <!-- 用户功能区：提供登录、注册、购物车、个人中心等用户常用功能入口 -->
+            <div class="user-entry">
+                <a href="login.html" class="login-btn">登录</a> <!-- 登录入口，链接到当前页（pages/login.html） -->
+                <a href="login.html#register" class="register-btn">注册</a> <!-- 注册入口，链接到当前页的注册标签（通过#register锚点定位） -->
+                <a href="cart.html" class="cart-btn"> <!-- 购物车入口，链接到购物车页（pages/cart.html） -->
+                    购物车
+                    <!-- 购物车数量标记：初始为0，通过JS从本地存储读取购物车数据后动态更新 -->
+                    <span class="cart-count">0</span>
+                </a>
+                <a href="user.html" class="user-center">个人中心</a> <!-- 个人中心入口，链接到个人中心页（pages/user.html） -->
+            </div>
+        </div>
+    </header>
+
+    <!-- 登录/注册表单容器：居中显示，带阴影边框，承载登录和注册两个表单的切换逻辑 -->
+    <div class="login-register-container">
+        <!-- 标签页标题：用于切换登录和注册视图，点击不同标签显示对应表单 -->
+        <div class="tab-title">
+            <!-- 登录标签：默认选中（active类），点击切换到登录表单，data-tab="login"用于JS识别标签类型 -->
+            <div class="tab-item active" data-tab="login">登录</div>
+            <!-- 注册标签：默认未选中，点击切换到注册表单，data-tab="register"用于JS识别标签类型 -->
+            <div class="tab-item" data-tab="register">注册</div>
+        </div>
+
+        <!-- 登录表单（默认显示，active类控制）：用户输入手机号和验证码完成登录 -->
+        <div class="tab-content active" id="login-tab">
+            <form class="login-form" id="login-form">
+                <!-- 手机号输入项：标签+输入框+错误提示 -->
+                <div class="form-item">
+                    <label for="login-phone">手机号</label> <!-- 标签与输入框通过for和id关联 -->
+                    <!-- 输入框：type=tel限制输入数字，placeholder提示输入内容，required表示必填 -->
+                    <input type="tel" id="login-phone" placeholder="请输入手机号" required>
+                    <!-- 错误提示：默认隐藏，手机号验证失败时显示，id用于JS控制显示/隐藏 -->
+                    <div class="error-tip" id="login-phone-error">请输入正确的手机号</div>
+                </div>
+
+                <!-- 验证码输入项：输入框+获取验证码按钮+错误提示 -->
+                <div class="form-item code-item">
+                    <label for="login-code">验证码</label> <!-- 标签与输入框通过for和id关联 -->
+                    <input type="text" id="login-code" placeholder="请输入6位验证码" required> <!-- 验证码输入框 -->
+                    <!-- 获取验证码按钮：点击触发倒计时逻辑，禁用重复点击，id用于JS绑定点击事件 -->
+                    <button type="button" id="get-login-code">获取验证码</button>
+                    <!-- 验证码错误提示：默认隐藏，验证码验证失败时显示，id用于JS控制显示/隐藏 -->
+                    <div class="error-tip" id="login-code-error">验证码错误或已过期</div>
+                </div>
+
+                <!-- 记住密码选项：复选框+标签，勾选后保存登录状态7天 -->
+                <div class="remember-item">
+                    <input type="checkbox" id="remember-login"> <!-- 记住登录状态复选框 -->
+                    <label for="remember-login">记住登录状态（7天）</label> <!-- 复选框标签，点击标签可触发复选框 -->
+                </div>
+
+                <!-- 登录提交按钮：点击触发表单验证和登录逻辑，type=submit关联表单提交事件 -->
+                <button type="submit" class="submit-btn">登录</button>
+
+                <!-- 其他登录方式：社交账号登录入口（仅展示样式，无实际功能） -->
+                <div class="other-login">
+                    <div class="other-login-title">其他登录方式</div> <!-- 其他登录方式标题 -->
+                    <div class="other-login-icons"> <!-- 社交账号图标容器 -->
+                        <img src="../images/icon/wechat.png" alt="微信登录"> <!-- 微信登录图标 -->
+                        <img src="../images/icon/qq.png" alt="QQ登录"> <!-- QQ登录图标 -->
+                        <img src="../images/icon/alipay.png" alt="支付宝登录"> <!-- 支付宝登录图标 -->
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <!-- 注册表单（默认隐藏，无active类）：用户输入手机号、验证码、密码完成注册 -->
+        <div class="tab-content" id="register-tab">
+            <form class="register-form" id="register-form">
+                <!-- 手机号输入项（注册用）：标签+输入框+错误提示 -->
+                <div class="form-item">
+                    <label for="register-phone">手机号</label> <!-- 标签与输入框通过for和id关联 -->
+                    <input type="tel" id="register-phone" placeholder="请输入手机号" required> <!-- 注册手机号输入框 -->
+                    <!-- 手机号错误提示：默认隐藏，手机号验证失败时显示，id用于JS控制显示/隐藏 -->
+                    <div class="error-tip" id="register-phone-error">请输入正确的手机号</div>
+                </div>
+
+                <!-- 验证码输入项（注册用）：输入框+获取验证码按钮+错误提示 -->
+                <div class="form-item code-item">
+                    <label for="register-code">验证码</label> <!-- 标签与输入框通过for和id关联 -->
+                    <input type="text" id="register-code" placeholder="请输入6位验证码" required> <!-- 注册验证码输入框 -->
+                    <!-- 获取验证码按钮：点击触发倒计时逻辑，禁用重复点击，id用于JS绑定点击事件 -->
+                    <button type="button" id="get-register-code">获取验证码</button>
+                    <!-- 验证码错误提示：默认隐藏，验证码验证失败时显示，id用于JS控制显示/隐藏 -->
+                    <div class="error-tip" id="register-code-error">验证码错误或已过期</div>
+                </div>
+
+                <!-- 密码输入项：标签+输入框+错误提示+密码强度提示 -->
+                <div class="form-item">
+                    <label for="register-pwd">设置密码</label> <!-- 标签与输入框通过for和id关联 -->
+                    <!-- 密码输入框：type=password隐藏输入内容，placeholder提示密码规则，required表示必填 -->
+                    <input type="password" id="register-pwd" placeholder="6-16位字母+数字组合" required>
+                    <!-- 密码错误提示：默认隐藏，密码验证失败时显示，id用于JS控制显示/隐藏 -->
+                    <div class="error-tip" id="register-pwd-error">请输入6-16位字母+数字组合</div>
+
+                    <!-- 密码强度提示：3个进度条，实时显示密码强度，id分别用于JS控制每个进度条的状态 -->
+                    <div class="pwd-strength">
+                        <div class="strength-item" id="strength-1"></div>
+                        <div class="strength-item" id="strength-2"></div>
+                        <div class="strength-item" id="strength-3"></div>
+                    </div>
+                </div>
+
+                <!-- 同意用户协议选项：复选框+标签，勾选后才能提交注册，required表示必填 -->
+                <div class="agree-item">
+                    <input type="checkbox" id="agree-protocol" required> <!-- 同意协议复选框 -->
+                    <!-- 复选框标签：包含用户协议和隐私政策链接（仅占位，无实际跳转） -->
+                    <label for="agree-protocol">同意<a href="#" class="protocol-link">用户协议</a>和<a href="#" class="protocol-link">隐私政策</a></label>
+                </div>
+
+                <!-- 注册提交按钮：点击触发注册逻辑，注册成功后自动登录，type=submit关联表单提交事件 -->
+                <button type="submit" class="submit-btn">注册并登录</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 页脚：所有页面复用的公共组件，显示版权信息和辅助链接，保持网站底部风格统一 -->
+    <footer class="footer">
+        <!-- 页脚容器：控制页脚内容布局（居中、宽度限制） -->
+        <div class="footer-container">
+            <!-- 版权信息：显示网站版权归属、个人信息（姓名+学号），符合大作业要求 -->
+            <div class="copyright">
+                版权所有 © 2024 戴世舜的电商网站 | 学号：25216950132
+            </div>
+            <!-- 辅助链接：提供"关于我们""用户协议""联系客服"等静态链接（当前为占位，可后续补充页面） -->
+            <div class="links">
+                <a href="#">关于我们</a> <!-- 关于我们链接 -->
+                <a href="#">用户协议</a> <!-- 用户协议链接 -->
+                <a href="#">联系客服</a> <!-- 联系客服链接 -->
+            </div>
+        </div>
+    </footer>
+
+    <!-- 引入外部JS脚本：遵循"先公共后专属"原则，确保公共功能先加载 -->
+    <!-- 先引入common.js：所有页面通用的JS功能（如购物车数量更新、价格格式化） -->
+    <script src="../js/common.js"></script>
+    <!-- 再引入login.js：登录/注册页专属JS功能（表单验证、验证码倒计时、标签页切换等） -->
+    <script src="../js/login.js"></script>
+</body>
+</html>

@@ -1,0 +1,646 @@
+/* 个人中心页专属样式：控制用户信息、订单列表布局和样式 */
+
+/* 个人中心主容器：居中显示，限制宽度 */
+.user-center-container {
+    width: 1200px; /* 和其他页面保持一致宽度 */
+    margin: 30px auto; /* 上下间距30px，水平居中 */
+}
+
+/* 未登录状态样式 */
+.user-not-login {
+    text-align: center; /* 内容居中 */
+    padding: 80px 0; /* 上下内边距80px，增加空白区域 */
+}
+
+/* 未登录内容容器 */
+.not-login-content {
+    display: inline-block; /* 行内块级，方便居中 */
+    text-align: center;
+}
+
+/* 未登录默认头像样式 */
+.user-not-login img {
+    width: 120px; /* 头像宽度 */
+    height: 120px; /* 头像高度 */
+    border-radius: 50%; /* 圆形头像 */
+    margin-bottom: 20px; /* 和文字的间距 */
+}
+
+/* 未登录标题样式 */
+.user-not-login h3 {
+    font-size: 20px; /* 字体大小 */
+    color: #333; /* 文字颜色 */
+    margin-bottom: 10px; /* 和描述的间距 */
+    font-weight: normal; /* 取消默认加粗 */
+}
+
+/* 未登录描述文字 */
+.user-not-login p {
+    font-size: 14px; /* 字体大小 */
+    color: #666; /* 文字颜色 */
+    margin-bottom: 25px; /* 和按钮的间距 */
+}
+
+/* 未登录-立即登录按钮样式 */
+.user-not-login .login-btn {
+    display: inline-block; /* 行内块级，支持padding */
+    padding: 10px 30px; /* 上下10px、左右30px内边距 */
+    background-color: #f40; /* 红色背景 */
+    color: #fff; /* 白色文字 */
+    text-decoration: none; /* 去掉下划线 */
+    border-radius: 4px; /* 圆角边框 */
+    transition: background-color 0.3s; /* 过渡动画 */
+}
+
+/* 未登录-登录按钮hover效果 */
+.user-not-login .login-btn:hover {
+    background-color: #e03800; /* 加深红色 */
+}
+
+/* 用户信息卡片样式 */
+.user-info-card {
+    display: flex; /* 横向排列（头像+信息+退出按钮） */
+    align-items: center; /* 垂直居中 */
+    justify-content: space-between; /* 两端对齐 */
+    background-color: #fff; /* 白色背景 */
+    border-radius: 8px; /* 圆角边框 */
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1); /* 浅阴影 */
+    padding: 20px 30px; /* 内边距 */
+    margin-bottom: 30px; /* 和订单区域的间距 */
+}
+
+/* 用户头像样式 */
+.user-avatar img {
+    width: 80px; /* 头像宽度 */
+    height: 80px; /* 头像高度 */
+    border-radius: 50%; /* 圆形头像 */
+}
+
+/* 用户信息区域样式 */
+.user-info {
+    margin-left: 20px; /* 和头像的间距 */
+}
+
+/* 用户名（手机号）样式 */
+.user-phone {
+    font-size: 18px; /* 字体大小 */
+    color: #333; /* 文字颜色 */
+    margin-bottom: 15px; /* 和统计项的间距 */
+    font-weight: normal; /* 取消默认加粗 */
+}
+
+/* 用户统计项（订单、收藏、地址）样式 */
+.user-stat {
+    display: flex; /* 横向排列 */
+    gap: 30px; /* 统计项之间的间距 */
+}
+
+/* 统计项文字样式 */
+.user-stat span {
+    font-size: 14px; /* 字体大小 */
+    color: #666; /* 文字颜色 */
+    cursor: pointer; /* 手型光标 */
+    transition: color 0.3s; /* 颜色过渡动画 */
+}
+
+/* 统计项hover效果：变红 */
+.user-stat span:hover {
+    color: #f40;
+}
+
+/* 退出登录按钮样式 */
+.logout-btn {
+    padding: 8px 20px; /* 上下8px、左右20px内边距 */
+    background-color: #fff; /* 白色背景 */
+    color: #f40; /* 红色文字 */
+    border: 1px solid #f40; /* 红色边框 */
+    border-radius: 4px; /* 圆角边框 */
+    cursor: pointer; /* 手型光标 */
+    transition: all 0.3s; /* 背景色+文字色过渡 */
+    font-size: 14px; /* 字体大小 */
+}
+
+/* 退出登录按钮hover效果：红色背景+白色文字 */
+.logout-btn:hover {
+    background-color: #f40;
+    color: #fff;
+}
+
+/* 我的订单区域标题样式 */
+.my-orders .section-title {
+    font-size: 20px; /* 字体大小 */
+    color: #333; /* 文字颜色 */
+    margin-bottom: 20px; /* 和筛选栏的间距 */
+    padding-bottom: 10px; /* 底部内边距 */
+    border-bottom: 2px solid #f40; /* 底部红色分隔线 */
+}
+
+/* 订单筛选栏样式 */
+.order-filter {
+    display: flex; /* 横向排列筛选按钮 */
+    background-color: #fff; /* 白色背景 */
+    border-radius: 4px; /* 圆角边框 */
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1); /* 浅阴影 */
+    padding: 0 20px; /* 左右内边距 */
+    margin-bottom: 20px; /* 和订单列表的间距 */
+}
+
+/* 筛选按钮样式 */
+.filter-btn {
+    flex: 1; /* 每个按钮占均等宽度 */
+    height: 50px; /* 按钮高度 */
+    background: none; /* 无背景 */
+    border: none; /* 无边框 */
+    font-size: 14px; /* 字体大小 */
+    color: #666; /* 文字颜色 */
+    cursor: pointer; /* 手型光标 */
+    transition: all 0.3s; /* 颜色过渡动画 */
+}
+
+/* 选中的筛选按钮样式：红色文字+底部红线 */
+.filter-btn.active {
+    color: #f40; /* 红色文字 */
+    border-bottom: 2px solid #f40; /* 底部红色边框 */
+}
+
+/* 筛选按钮hover效果：文字变黑 */
+.filter-btn:hover {
+    color: #333;
+}
+
+/* 订单为空提示样式 */
+.orders-empty {
+    text-align: center; /* 内容居中 */
+    padding: 60px 0; /* 上下内边距60px */
+}
+
+/* 空订单图标样式 */
+.orders-empty img {
+    width: 120px; /* 图标宽度 */
+    height: 120px; /* 图标高度 */
+    margin-bottom: 20px; /* 和文字的间距 */
+}
+
+/* 空订单提示文字 */
+.orders-empty p {
+    font-size: 14px; /* 字体大小 */
+    color: #666; /* 文字颜色 */
+    margin-bottom: 25px; /* 和按钮的间距 */
+}
+
+/* 空订单-去购物按钮样式 */
+.go-shopping-btn {
+    display: inline-block; /* 行内块级，支持padding */
+    padding: 10px 30px; /* 上下10px、左右30px内边距 */
+    background-color: #f40; /* 红色背景 */
+    color: #fff; /* 白色文字 */
+    text-decoration: none; /* 去掉下划线 */
+    border-radius: 4px; /* 圆角边框 */
+    transition: background-color 0.3s; /* 过渡动画 */
+}
+
+/* 去购物按钮hover效果 */
+.go-shopping-btn:hover {
+    background-color: #e03800;
+}
+
+/* 订单列表容器样式 */
+.order-list {
+    display: flex; /* 横向排列订单项 */
+    flex-wrap: wrap; /* 超出一行自动换行 */
+    gap: 20px; /* 订单项之间的间距 */
+}
+
+/* 单个订单项样式 */
+.order-item {
+    width: calc((100% - 40px) / 3); /* 一行显示3个订单（总宽度-2个间距）/3 */
+    background-color: #fff; /* 白色背景 */
+    border-radius: 8px; /* 圆角边框 */
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1); /* 浅阴影 */
+    overflow: hidden; /* 隐藏超出容器的内容 */
+    transition: transform 0.3s; /* hover动画过渡 */
+}
+
+/* 订单项hover效果：轻微上浮 */
+.order-item:hover {
+    transform: translateY(-5px);
+}
+
+/* 订单头部（订单号+状态）样式 */
+.order-header {
+    display: flex; /* 横向排列 */
+    justify-content: space-between; /* 两端对齐 */
+    align-items: center; /* 垂直居中 */
+    padding: 15px 20px; /* 内边距 */
+    border-bottom: 1px solid #eee; /* 底部边框分隔 */
+}
+
+/* 订单号样式 */
+.order-no {
+    font-size: 14px; /* 字体大小 */
+    color: #666; /* 文字颜色 */
+}
+
+/* 订单状态样式 */
+.order-status {
+    font-size: 14px; /* 字体大小 */
+    font-weight: bold; /* 加粗显示 */
+}
+
+/* 不同订单状态的颜色 */
+.order-status.pending {
+    color: #ff9900; /* 待付款-橙色 */
+}
+.order-status.paid {
+    color: #1e88e5; /* 已付款-蓝色 */
+}
+.order-status.shipped {
+    color: #26a69a; /* 已发货-青色 */
+}
+.order-status.completed {
+    color: #4caf50; /* 已完成-绿色 */
+}
+
+/* 订单商品列表样式 */
+.order-goods {
+    padding: 15px 20px; /* 内边距 */
+    border-bottom: 1px solid #eee; /* 底部边框分隔 */
+}
+
+/* 订单中的单个商品样式 */
+.order-goods-item {
+    display: flex; /* 横向排列（图片+名称+价格） */
+    align-items: center; /* 垂直居中 */
+    gap: 15px; /* 图片和信息的间距 */
+    margin-bottom: 10px; /* 商品之间的间距 */
+}
+
+/* 订单商品图片样式 */
+.order-goods-img {
+    width: 60px; /* 图片宽度 */
+    height: 60px; /* 图片高度 */
+    object-fit: cover; /* 保持比例，铺满容器 */
+    border: 1px solid #eee; /* 浅灰色边框 */
+    border-radius: 4px; /* 圆角边框 */
+}
+
+/* 订单商品信息样式 */
+.order-goods-info {
+    flex: 1; /* 占剩余宽度 */
+}
+
+/* 订单商品名称样式 */
+.order-goods-name {
+    font-size: 13px; /* 字体大小 */
+    color: #333; /* 文字颜色 */
+    margin-bottom: 5px; /* 和价格的间距 */
+    white-space: nowrap; /* 不换行 */
+    overflow: hidden; /* 隐藏超出部分 */
+    text-overflow: ellipsis; /* 超出部分显示省略号 */
+}
+
+/* 订单商品价格+数量样式 */
+.order-goods-price {
+    font-size: 13px; /* 字体大小 */
+    color: #666; /* 文字颜色 */
+}
+
+/* 订单底部（总价+操作按钮）样式 */
+.order-footer {
+    display: flex; /* 横向排列 */
+    justify-content: space-between; /* 两端对齐 */
+    align-items: center; /* 垂直居中 */
+    padding: 15px 20px; /* 内边距 */
+}
+
+/* 订单总价样式 */
+.order-total {
+    font-size: 16px; /* 字体大小 */
+    color: #333; /* 文字颜色 */
+}
+
+/* 订单总价金额样式 */
+.total-price {
+    color: #f40; /* 红色金额 */
+    font-weight: bold; /* 加粗 */
+    margin-left: 5px; /* 和文字的间距 */
+}
+
+/* 订单操作按钮样式 */
+.order-operate {
+    display: flex; /* 横向排列按钮 */
+    gap: 10px; /* 按钮之间的间距 */
+}
+
+/* 操作按钮通用样式 */
+.operate-btn {
+    padding: 5px 15px; /* 上下5px、左右15px内边距 */
+    border-radius: 4px; /* 圆角边框 */
+    border: none; /* 无边框 */
+    cursor: pointer; /* 手型光标 */
+    font-size: 13px; /* 字体大小 */
+    transition: background-color 0.3s; /* 过渡动画 */
+}
+
+/* 付款按钮样式 */
+.pay-btn {
+    background-color: #f40; /* 红色背景 */
+    color: #fff; /* 白色文字 */
+}
+
+.pay-btn:hover {
+    background-color: #e03800;
+}
+
+/* 查看详情按钮样式 */
+.view-btn {
+    background-color: #f5f5f5; /* 浅灰色背景 */
+    color: #666; /* 文字颜色 */
+}
+
+.view-btn:hover {
+    background-color: #eee;
+}
+/* 地址管理模块样式 */
+.address-management {
+    background-color: #fff; /* 白色背景 */
+    border-radius: 8px; /* 圆角边框 */
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1); /* 浅阴影 */
+    padding: 20px 30px; /* 内边距 */
+    margin-bottom: 30px; /* 和订单区域的间距 */
+}
+
+/* 地址管理标题样式（和订单标题统一） */
+.address-management .section-title {
+    font-size: 20px; /* 字体大小 */
+    color: #333; /* 文字颜色 */
+    margin-bottom: 20px; /* 和操作栏的间距 */
+    padding-bottom: 10px; /* 底部内边距 */
+    border-bottom: 2px solid #f40; /* 底部红色分隔线 */
+}
+
+/* 地址操作栏（新增地址按钮） */
+.address-operate {
+    margin-bottom: 20px; /* 和地址列表的间距 */
+}
+
+/* 新增地址按钮样式 */
+.add-address-btn {
+    padding: 8px 20px; /* 上下8px、左右20px内边距 */
+    background-color: #f40; /* 红色背景 */
+    color: #fff; /* 白色文字 */
+    border: none; /* 无边框 */
+    border-radius: 4px; /* 圆角边框 */
+    cursor: pointer; /* 手型光标 */
+    font-size: 14px; /* 字体大小 */
+    transition: background-color 0.3s; /* 过渡动画 */
+}
+
+/* 新增地址按钮hover效果 */
+.add-address-btn:hover {
+    background-color: #e03800; /* 加深红色 */
+}
+
+/* 地址列表容器样式 */
+.address-list {
+    display: flex; /* 横向排列地址项 */
+    flex-wrap: wrap; /* 超出一行自动换行 */
+    gap: 20px; /* 地址项之间的间距 */
+}
+
+/* 单个地址项样式 */
+.address-item {
+    width: calc((100% - 40px) / 3); /* 一行显示3个地址 */
+    border: 1px solid #eee; /* 浅灰色边框 */
+    border-radius: 8px; /* 圆角边框 */
+    padding: 15px; /* 内边距 */
+    position: relative; /* 用于定位操作按钮 */
+    transition: all 0.3s; /* 边框颜色过渡 */
+}
+
+/* 默认地址样式：红色边框+默认标签 */
+.address-item.default {
+    border-color: #f40; /* 红色边框 */
+}
+
+/* 默认地址标签 */
+.address-item.default::before {
+    content: "默认地址"; /* 标签文字 */
+    position: absolute; /* 绝对定位 */
+    top: 10px; /* 上间距 */
+    right: 10px; /* 右间距 */
+    background-color: #f40; /* 红色背景 */
+    color: #fff; /* 白色文字 */
+    font-size: 12px; /* 字体大小 */
+    padding: 2px 8px; /* 内边距 */
+    border-radius: 12px; /* 圆形标签 */
+}
+
+/* 地址项hover效果：边框变红+阴影 */
+.address-item:hover {
+    border-color: #f40; /* 红色边框 */
+    box-shadow: 0 2px 8px rgba(244,64,0,0.1); /* 红色浅阴影 */
+}
+
+/* 收货人+手机号样式 */
+.address-recipient {
+    font-size: 16px; /* 字体大小 */
+    color: #333; /* 文字颜色 */
+    margin-bottom: 8px; /* 和地址的间距 */
+    display: flex; /* 横向排列 */
+    justify-content: space-between; /* 两端对齐 */
+}
+
+/* 地址内容样式 */
+.address-content {
+    font-size: 14px; /* 字体大小 */
+    color: #666; /* 文字颜色 */
+    line-height: 1.6; /* 行高 */
+    margin-bottom: 12px; /* 和操作按钮的间距 */
+}
+
+/* 地址操作按钮组 */
+.address-operate-btn {
+    display: flex; /* 横向排列 */
+    gap: 10px; /* 按钮之间的间距 */
+}
+
+/* 地址操作按钮通用样式 */
+.address-btn {
+    padding: 4px 12px; /* 内边距 */
+    border-radius: 4px; /* 圆角边框 */
+    border: none; /* 无边框 */
+    cursor: pointer; /* 手型光标 */
+    font-size: 12px; /* 字体大小 */
+    transition: background-color 0.3s; /* 过渡动画 */
+}
+
+/* 编辑地址按钮样式 */
+.edit-btn {
+    background-color: #f5f5f5; /* 浅灰色背景 */
+    color: #666; /* 文字颜色 */
+}
+
+.edit-btn:hover {
+    background-color: #eee; /* 加深灰色 */
+}
+
+/* 删除地址按钮样式 */
+.delete-btn {
+    background-color: #fff; /* 白色背景 */
+    color: #f40; /* 红色文字 */
+    border: 1px solid #f40; /* 红色边框 */
+}
+
+.delete-btn:hover {
+    background-color: #f40; /* 红色背景 */
+    color: #fff; /* 白色文字 */
+}
+
+/* 设置默认地址按钮样式 */
+.set-default-btn {
+    background-color: #fff; /* 白色背景 */
+    color: #f40; /* 红色文字 */
+    border: 1px solid #f40; /* 红色边框 */
+}
+
+.set-default-btn:hover {
+    background-color: #f40; /* 红色背景 */
+    color: #fff; /* 白色文字 */
+}
+
+/* 地址为空提示样式 */
+.address-empty {
+    text-align: center; /* 文字居中 */
+    padding: 40px 0; /* 上下内边距 */
+    font-size: 14px; /* 字体大小 */
+    color: #666; /* 文字颜色 */
+}
+
+/* 地址编辑弹窗样式 */
+.address-modal {
+    position: fixed; /* 固定定位，覆盖整个屏幕 */
+    top: 0; /* 顶部对齐 */
+    left: 0; /* 左侧对齐 */
+    width: 100%; /* 宽度100% */
+    height: 100%; /* 高度100% */
+    z-index: 999; /* 层级最高，覆盖其他内容 */
+    display: none; /* 默认隐藏 */
+}
+
+/* 弹窗遮罩层 */
+.modal-overlay {
+    position: absolute; /* 绝对定位 */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.5); /* 半透明黑色遮罩 */
+}
+
+/* 弹窗内容容器 */
+.modal-content {
+    position: absolute; /* 绝对定位 */
+    top: 50%; /* 垂直居中 */
+    left: 50%; /* 水平居中 */
+    transform: translate(-50%, -50%); /* 偏移自身50%，实现完美居中 */
+    background-color: #fff; /* 白色背景 */
+    border-radius: 8px; /* 圆角边框 */
+    width: 500px; /* 弹窗宽度 */
+    padding: 20px; /* 内边距 */
+    box-shadow: 0 4px 16px rgba(0,0,0,0.2); /* 深阴影 */
+}
+
+/* 弹窗标题样式 */
+.modal-title {
+    font-size: 18px; /* 字体大小 */
+    color: #333; /* 文字颜色 */
+    margin-bottom: 20px; /* 和表单的间距 */
+    text-align: center; /* 文字居中 */
+    font-weight: normal; /* 取消默认加粗 */
+}
+
+/* 表单组样式 */
+.form-group {
+    margin-bottom: 15px; /* 表单组之间的间距 */
+    display: flex; /* 横向排列（标签+输入框） */
+    align-items: center; /* 垂直居中 */
+}
+
+/* 表单标签样式 */
+.form-group label {
+    font-size: 14px; /* 字体大小 */
+    color: #333; /* 文字颜色 */
+    width: 100px; /* 标签宽度固定 */
+    text-align: right; /* 文字右对齐 */
+    margin-right: 15px; /* 和输入框的间距 */
+}
+
+/* 表单输入框样式 */
+.form-control {
+    flex: 1; /* 输入框占剩余宽度 */
+    height: 36px; /* 输入框高度 */
+    padding: 0 10px; /* 左右内边距 */
+    border: 1px solid #eee; /* 浅灰色边框 */
+    border-radius: 4px; /* 圆角边框 */
+    outline: none; /* 去掉默认聚焦边框 */
+    font-size: 14px; /* 字体大小 */
+}
+
+/* 输入框聚焦样式：红色边框 */
+.form-control:focus {
+    border-color: #f40; /* 红色边框 */
+}
+
+/* 默认地址复选框标签样式 */
+.default-address-label {
+    display: flex; /* 横向排列（复选框+文字） */
+    align-items: center; /* 垂直居中 */
+    font-size: 14px; /* 字体大小 */
+    color: #333; /* 文字颜色 */
+    cursor: pointer; /* 手型光标 */
+}
+
+/* 默认地址复选框样式 */
+.default-address-label input {
+    margin-right: 8px; /* 和文字的间距 */
+}
+
+/* 表单按钮组样式 */
+.form-btn-group {
+    display: flex; /* 横向排列 */
+    justify-content: center; /* 水平居中 */
+    gap: 20px; /* 按钮之间的间距 */
+    margin-top: 20px; /* 和表单的间距 */
+}
+
+/* 表单按钮通用样式 */
+.form-btn-group button {
+    padding: 8px 30px; /* 内边距 */
+    border-radius: 4px; /* 圆角边框 */
+    cursor: pointer; /* 手型光标 */
+    font-size: 14px; /* 字体大小 */
+    transition: all 0.3s; /* 过渡动画 */
+}
+
+/* 取消按钮样式 */
+.cancel-btn {
+    background-color: #f5f5f5; /* 浅灰色背景 */
+    color: #666; /* 文字颜色 */
+    border: none; /* 无边框 */
+}
+
+.cancel-btn:hover {
+    background-color: #eee; /* 加深灰色 */
+}
+
+/* 保存按钮样式 */
+.save-btn {
+    background-color: #f40; /* 红色背景 */
+    color: #fff; /* 白色文字 */
+    border: none; /* 无边框 */
+}
+
+.save-btn:hover {
+    background-color: #e03800; /* 加深红色 */
+}

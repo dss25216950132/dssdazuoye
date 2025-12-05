@@ -1,0 +1,167 @@
+/* 首页专属样式：轮播图区域 */
+
+/* 轮播图容器 */
+.banner-section {
+    width: 1200px; /* 和导航栏同宽，视觉统一 */
+    height: 400px; /* 轮播图高度 */
+    margin: 20px auto; /* 上下间距20px，水平居中 */
+    position: relative; /* 让内部元素可以定位 */
+    overflow: hidden; /* 隐藏超出容器的图片 */
+}
+
+/* 轮播图图片容器：用于存放所有轮播图 */
+.banner-imgs {
+    display: flex; /* 图片横向排列 */
+    width: 300%; /* 3张图片，总宽度是容器的3倍 */
+    height: 100%;
+    transition: transform 0.5s; /* 切换图片时的动画（0.5秒平滑过渡） */
+}
+
+/* 单张轮播图样式 */
+.banner-img {
+    width: 100%; /* 每张图占容器100%宽度 */
+    height: 400px;
+    object-fit: cover; /* 图片铺满容器，保持比例不变形 */
+}
+
+/* 轮播图小圆点容器 */
+.banner-dots {
+    position: absolute; /* 定位在轮播图底部 */
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%); /* 水平居中 */
+    display: flex; /* 小圆点横向排列 */
+    gap: 10px; /* 小圆点之间的间距 */
+}
+
+/* 单个小圆点样式 */
+.dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%; /* 圆形 */
+    background-color: #ccc; /* 默认灰色 */
+    cursor: pointer; /* 鼠标放上去显示手型 */
+}
+
+/* 选中的小圆点样式（红色） */
+.dot.active {
+    background-color: #f40;
+}
+
+/* 左右切换按钮样式 */
+.banner-prev, .banner-next {
+    position: absolute; /* 定位在轮播图两侧 */
+    top: 50%;
+    transform: translateY(-50%); /* 垂直居中 */
+    width: 40px;
+    height: 80px;
+    background-color: rgba(0,0,0,0.3); /* 半透明黑色背景 */
+    color: white; /* 白色箭头 */
+    border: none; /* 去掉默认边框 */
+    font-size: 24px;
+    cursor: pointer;
+}
+
+/* 左按钮定位在左侧 */
+.banner-prev {
+    left: 0;
+}
+
+/* 右按钮定位在右侧 */
+.banner-next {
+    right: 0;
+}
+
+/* 鼠标 hover 按钮时加深背景 */
+.banner-prev:hover, .banner-next:hover {
+    background-color: rgba(0,0,0,0.5);
+}
+/* 商品推荐区域样式 */
+.goods-recommend {
+    width: 1200px; /* 和导航栏、轮播图同宽，视觉统一 */
+    margin: 30px auto; /* 上下间距30px，水平居中 */
+}
+
+/* 区域标题样式 */
+.section-title {
+    font-size: 20px; /* 标题字体大小 */
+    color: #333; /* 文字颜色 */
+    margin-bottom: 20px; /* 和商品列表的间距 */
+    padding-bottom: 10px; /* 底部内边距，用于分隔线 */
+    border-bottom: 2px solid #f40; /* 底部红色分隔线，强调标题 */
+}
+
+/* 商品列表容器：flex布局，自动换行 */
+.goods-list {
+    display: flex; /* 商品卡片横向排列 */
+    flex-wrap: wrap; /* 超出一行自动换行 */
+    gap: 30px; /* 商品卡片之间的间距（水平+垂直） */
+    justify-content: center; /* 水平居中排列 */
+}
+
+/* 单个商品卡片样式 */
+.goods-item {
+    width: 270px; /* 商品卡片宽度 */
+    background-color: #fff; /* 白色背景 */
+    border-radius: 8px; /* 圆角边框 */
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1); /* 浅阴影，增加层次感 */
+    overflow: hidden; /* 隐藏超出卡片的内容 */
+    transition: transform 0.3s; /* hover时的动画过渡 */
+}
+
+/* 商品卡片hover效果：轻微上浮5px */
+.goods-item:hover {
+    transform: translateY(-5px);
+}
+
+/* 商品图片样式 */
+.goods-item img {
+    width: 100%; /* 图片占满卡片宽度 */
+    height: 200px; /* 固定图片高度，避免布局错乱 */
+    object-fit: cover; /* 图片保持比例，铺满容器（不拉伸） */
+}
+
+/* 商品名称样式 */
+.goods-name {
+    padding: 10px 15px; /* 上下10px、左右15px内边距 */
+    font-size: 14px; /* 字体大小 */
+    color: #333; /* 文字颜色 */
+    line-height: 1.5; /* 行高，方便多行文字显示 */
+    height: 45px; /* 固定高度，避免文字多少导致卡片高度不一致 */
+    overflow: hidden; /* 隐藏超出高度的文字 */
+    text-decoration: none; /* 去掉下划线（因为是链接） */
+    display: block; /* 独占一行，方便点击 */
+}
+
+/* 商品名称hover效果：文字变红 */
+.goods-name:hover {
+    color: #f40;
+}
+
+/* 商品价格样式 */
+.goods-price {
+    padding: 0 15px 10px; /* 左右15px、底部10px内边距 */
+    font-size: 18px; /* 价格字体大小 */
+    color: #f40; /* 红色价格，醒目 */
+    font-weight: bold; /* 加粗显示 */
+}
+
+/* 加入购物车按钮样式 */
+.add-cart-btn {
+    width: 80%; /* 按钮宽度（占卡片80%） */
+    height: 36px; /* 按钮高度 */
+    margin: 0 10% 15px; /* 左右10%（居中）、底部15px内边距 */
+    background-color: #fff; /* 白色背景 */
+    color: #f40; /* 红色文字 */
+    border: 1px solid #f40; /* 红色边框 */
+    border-radius: 4px; /* 圆角边框 */
+    cursor: pointer; /* 鼠标放上去显示手型 */
+    transition: all 0.3s; /* 背景色+文字色过渡动画 */
+    font-size: 14px; /* 按钮文字大小 */
+}
+
+/* 加入购物车按钮hover效果：红色背景+白色文字 */
+.add-cart-btn:hover {
+    background-color: #f40;
+    color: #fff;
+}

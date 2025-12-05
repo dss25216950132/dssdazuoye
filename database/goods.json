@@ -1,0 +1,32 @@
+{
+  "goodsList": [
+    {
+      "id": 1, 
+      "name": "小米14 5G手机 12GB+256GB", 
+      "price": 4299, 
+      "imgUrl": "../images/goods/goods1.jpg", 
+      "desc": "骁龙8 Gen3处理器，徕卡光学镜头，2K直屏" 
+    },
+    {
+      "id": 2,
+      "name": "Apple AirPods Pro 2代 无线耳机",
+      "price": 1799,
+      "imgUrl": "../images/goods/goods2.jpg",
+      "desc": "主动降噪，空间音频，防水防汗，续航30小时"
+    },
+    {
+      "id": 3,
+      "name": "华为 MateBook 14 笔记本电脑",
+      "price": 6499,
+      "imgUrl": "../images/goods/goods3.jpg",
+      "desc": "13代酷睿i7，16GB+1TB，2.5K触控屏"
+    },
+    {
+      "id": 4,
+      "name": "戴森 V12 无线吸尘器",
+      "price": 3490,
+      "imgUrl": "../images/goods/goods4.jpg",
+      "desc": "激光清洁，数字显示屏，多刷头适配"
+    }
+  ]
+}

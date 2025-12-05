@@ -1,0 +1,245 @@
+/* 登录/注册页专属样式：控制表单布局、颜色、动画 */
+
+/* 表单容器：居中显示，带白色背景和阴影 */
+.login-register-container {
+    width: 800px; /* 容器宽度 */
+    margin: 50px auto; /* 上下间距50px，水平居中 */
+    background-color: #fff; /* 白色背景 */
+    border-radius: 8px; /* 圆角边框 */
+    box-shadow: 0 2px 16px rgba(0,0,0,0.1); /* 浅阴影，增加层次感 */
+    overflow: hidden; /* 隐藏超出容器的内容 */
+}
+
+/* 标签页标题样式：登录/注册切换栏 */
+.tab-title {
+    display: flex; /* 横向排列 */
+    height: 60px; /* 高度 */
+    border-bottom: 1px solid #eee; /* 底部边框，分隔标题和表单 */
+}
+
+/* 单个标签样式（登录/注册） */
+.tab-item {
+    width: 50%; /* 每个标签占50%宽度 */
+    height: 100%;
+    line-height: 60px; /* 垂直居中文字 */
+    text-align: center; /* 水平居中文字 */
+    font-size: 18px; /* 字体大小 */
+    color: #333; /* 文字颜色 */
+    cursor: pointer; /* 鼠标放上去显示手型 */
+    transition: all 0.3s; /* 过渡动画，切换时平滑变化 */
+}
+
+/* 选中的标签样式（红色文字+底部红线） */
+.tab-item.active {
+    color: #f40; /* 京东红文字 */
+    border-bottom: 2px solid #f40; /* 底部红色边框，标识选中状态 */
+}
+
+/* 标签 hover 效果：浅灰色背景 */
+.tab-item:hover {
+    background-color: #f9f9f9;
+}
+
+/* 标签页内容样式：表单区域 */
+.tab-content {
+    padding: 30px; /* 内边距，让表单不贴边 */
+    display: none; /* 默认隐藏所有内容 */
+}
+
+/* 选中的标签内容：显示表单 */
+.tab-content.active {
+    display: block;
+}
+
+/* 表单样式：登录/注册表单通用 */
+.login-form, .register-form {
+    width: 500px; /* 表单宽度 */
+    margin: 0 auto; /* 水平居中 */
+}
+
+/* 表单项容器：每个输入框+标签+错误提示的组合 */
+.form-item {
+    margin-bottom: 25px; /* 表单项之间的间距 */
+    position: relative; /* 用于定位错误提示 */
+}
+
+/* 表单标签样式 */
+.form-item label {
+    display: block; /* 独占一行 */
+    margin-bottom: 8px; /* 标签和输入框的间距 */
+    font-size: 14px; /* 字体大小 */
+    color: #333; /* 文字颜色 */
+}
+
+/* 表单输入框样式 */
+.form-item input {
+    width: 100%; /* 输入框占满容器宽度 */
+    height: 44px; /* 输入框高度 */
+    padding: 0 15px; /* 输入框内边距，文字不贴边 */
+    border: 1px solid #ddd; /* 灰色边框 */
+    border-radius: 4px; /* 圆角边框 */
+    font-size: 16px; /* 输入文字大小 */
+    outline: none; /* 去掉默认聚焦边框 */
+    transition: border-color 0.3s; /* 边框颜色过渡动画 */
+}
+
+/* 输入框聚焦状态：红色边框（和选中标签呼应） */
+.form-item input:focus {
+    border-color: #f40;
+}
+
+/* 验证码输入项：输入框+按钮横向排列 */
+.code-item {
+    display: flex; /* 横向排列 */
+    align-items: center; /* 垂直居中 */
+    gap: 10px; /* 输入框和按钮的间距 */
+}
+
+/* 验证码输入框：占满剩余宽度 */
+.code-item input {
+    flex: 1;
+}
+
+/* 获取验证码按钮样式 */
+#get-login-code, #get-register-code {
+    width: 180px; /* 按钮宽度 */
+    height: 44px; /* 按钮高度（和输入框一致） */
+    background-color: #f5f5f5; /* 浅灰色背景 */
+    color: #333; /* 文字颜色 */
+    border: 1px solid #ddd; /* 灰色边框 */
+    border-radius: 4px; /* 圆角 */
+    cursor: pointer; /* 手型光标 */
+    transition: all 0.3s; /* 过渡动画 */
+}
+
+/* 验证码按钮禁用状态（倒计时中） */
+#get-login-code:disabled, #get-register-code:disabled {
+    background-color: #eee; /* 更深的灰色 */
+    color: #999; /* 浅灰色文字 */
+    cursor: not-allowed; /* 禁止光标 */
+}
+
+/* 错误提示样式：验证失败时显示 */
+.error-tip {
+    position: absolute; /* 绝对定位，在输入框下方 */
+    top: 100%; /* 对齐输入框底部 */
+    left: 0;
+    margin-top: 5px; /* 和输入框的间距 */
+    font-size: 12px; /* 小字体 */
+    color: #f00; /* 红色文字，醒目提示 */
+    display: none; /* 默认隐藏 */
+}
+
+/* 记住密码/同意协议选项样式 */
+.remember-item, .agree-item {
+    display: flex; /* 横向排列（复选框+文字） */
+    align-items: center; /* 垂直居中 */
+    margin-bottom: 30px; /* 和提交按钮的间距 */
+}
+
+/* 复选框样式：调整大小和间距 */
+.remember-item input, .agree-item input {
+    width: 16px; /* 复选框宽度 */
+    height: 16px; /* 复选框高度 */
+    margin-right: 10px; /* 和文字的间距 */
+}
+
+/* 复选框对应的文字样式 */
+.remember-item label, .agree-item label {
+    margin-bottom: 0; /* 取消默认下间距 */
+    font-size: 14px; /* 字体大小 */
+    color: #666; /* 浅灰色文字 */
+}
+
+/* 用户协议链接样式 */
+.protocol-link {
+    color: #f40; /* 红色文字，标识链接 */
+    text-decoration: none; /* 去掉下划线 */
+}
+
+/* 提交按钮样式（登录/注册按钮通用） */
+.submit-btn {
+    width: 100%; /* 按钮占满宽度 */
+    height: 48px; /* 按钮高度 */
+    font-size: 18px; /* 文字大小 */
+    background-color: #f40; /* 红色背景 */
+    color: #fff; /* 白色文字 */
+    border: none; /* 去掉默认边框 */
+    border-radius: 4px; /* 圆角 */
+    cursor: pointer; /* 手型光标 */
+    transition: background-color 0.3s; /* 背景色过渡动画 */
+}
+
+/* 提交按钮 hover 效果：加深红色 */
+.submit-btn:hover {
+    background-color: #e03800;
+}
+
+/* 密码强度提示样式：3个进度条 */
+.pwd-strength {
+    display: flex; /* 横向排列 */
+    gap: 5px; /* 进度条之间的间距 */
+    margin-top: 8px; /* 和密码输入框的间距 */
+}
+
+/* 单个强度进度条 */
+.strength-item {
+    flex: 1; /* 每个进度条占1/3宽度 */
+    height: 6px; /* 进度条高度 */
+    background-color: #eee; /* 默认浅灰色 */
+    border-radius: 3px; /* 圆角 */
+    transition: background-color 0.3s; /* 颜色过渡动画 */
+}
+
+/* 强度进度条激活状态（红色） */
+.strength-item.active {
+    background-color: #f40;
+}
+
+/* 其他登录方式样式 */
+.other-login {
+    margin-top: 30px; /* 和提交按钮的间距 */
+    text-align: center; /* 文字居中 */
+}
+
+/* 其他登录方式标题 */
+.other-login-title {
+    font-size: 14px; /* 字体大小 */
+    color: #666; /* 浅灰色文字 */
+    margin-bottom: 15px; /* 和图标间距 */
+    position: relative; /* 用于添加左右横线 */
+}
+
+/* 标题左右横线：用伪元素实现 */
+.other-login-title::before, .other-login-title::after {
+    content: ""; /* 伪元素必须有content */
+    position: absolute; /* 绝对定位 */
+    top: 50%; /* 垂直居中 */
+    width: 100px; /* 横线长度 */
+    height: 1px; /* 横线高度 */
+    background-color: #ddd; /* 横线颜色 */
+}
+
+/* 左侧横线 */
+.other-login-title::before {
+    left: 50px;
+}
+
+/* 右侧横线 */
+.other-login-title::after {
+    right: 50px;
+}
+
+/* 社交登录图标样式 */
+.other-login-icons img {
+    width: 40px; /* 图标宽度 */
+    height: 40px; /* 图标高度 */
+    margin: 0 15px; /* 图标之间的间距 */
+    cursor: pointer; /* 手型光标 */
+    transition: transform 0.3s; /* 缩放过渡动画 */
+}
+
+/* 图标 hover 效果：放大10% */
+.other-login-icons img:hover {
+    transform: scale(1.1);
+}
